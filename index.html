@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aicata ｜ AI 秘書の提案と立ち上げ</title>
+<link rel="icon" id="札印" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--紙:#fdfefa;--墨:#12100e;--釦:#1d1b19;--副:#595755;--淡:#878784;--縁:#e2e2de;--細:#e9eaeb;--石:#f3efeb}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans JP","Hiragino Sans","Yu Gothic UI",sans-serif;color:var(--墨);background:var(--紙);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+.幅{max-width:1440px;margin:0 auto;padding:0 112px}
+.小字{font-size:13px;color:var(--淡);letter-spacing:.04em}
+.釦{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:999px;background:var(--釦);color:#f6f7f3;font-size:16px;transition:background .3s cubic-bezier(0,0,.2,1)}
+.釦:hover{background:#403e3c}
+.釦.白{background:var(--紙);color:var(--墨)}
+.釦.硝子{background:rgba(253,254,250,.2);color:var(--紙);backdrop-filter:blur(12px)}
+
+
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:32px;padding:20px 40px;color:var(--紙);transition:background .3s,color .3s}
+header.紙の上{background:rgba(253,254,250,.86);backdrop-filter:blur(14px);color:var(--墨);box-shadow:inset 0 -1px 0 var(--細)}
+.印{display:inline-flex;align-items:center;line-height:0}
+.印 svg{height:42px;width:auto;overflow:visible}
+header.紙の上 .印,footer .印{color:#5b4334}
+header nav{display:flex;gap:28px;font-size:14px;margin-left:auto;opacity:.9}
+header .釦{height:40px;padding:0 18px;font-size:14px}
+header:not(.紙の上) .釦{background:var(--紙);color:var(--墨)}
+
+
+.幕開け{position:relative;height:min(860px,96vh);min-height:640px;border-radius:0 0 16px 16px;overflow:hidden;color:var(--紙)}
+.幕開け>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.幕開け::after{content:"";position:absolute;inset:0;background:linear-gradient(60deg,rgba(0,0,0,.66) 8%,rgba(0,0,0,0) 70%),linear-gradient(245deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 26%)}
+.幕開け .中身{position:absolute;z-index:2;left:112px;bottom:64px;max-width:620px}
+.幕開け h1{font-size:46px;line-height:1.35;letter-spacing:-.01em;margin:0 0 18px}
+.幕開け p{font-size:18px;line-height:1.7;margin:0 0 36px;color:rgba(253,254,250,.82)}
+.幕開け .並び{display:flex;gap:16px}
+.浮き{position:absolute;z-index:2;right:96px;bottom:72px;width:380px;background:rgba(253,254,250,.94);color:var(--墨);border-radius:16px;padding:18px;box-shadow:0 30px 70px -20px rgba(0,0,0,.45);font-size:14px;line-height:1.65}
+.浮き .上{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--淡);margin-bottom:12px}
+.浮き .上 i{width:7px;height:7px;border-radius:50%;background:#3FA66B}
+.浮き .人{margin-left:auto;width:max-content;max-width:80%;background:var(--墨);color:var(--紙);padding:8px 14px;border-radius:14px 14px 4px 14px;margin-bottom:10px}
+.浮き .秘{background:var(--石);padding:10px 14px;border-radius:14px 14px 14px 4px}
+.浮き .秘 b{font-weight:500}
+.信用{display:flex;gap:56px;justify-content:center;padding:28px 0;font-size:14px;color:var(--副)}
+.信用 span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--墨);margin-right:10px;vertical-align:middle}
+
+section{padding:152px 0}
+.述べ{font-size:44px;line-height:1.5;letter-spacing:-.01em;max-width:1000px;margin:0}
+.述べ em{font-style:normal;color:var(--淡)}
+
+
+.三枚{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:24px;margin-top:72px}
+.三枚 figure{margin:0}
+.三枚 img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+.三枚 figure:first-child img{aspect-ratio:auto;height:100%;max-height:none}
+.三枚 figure:first-child{display:flex;flex-direction:column}
+.三枚 figure:first-child img{flex:1;min-height:0}
+.三枚 figcaption{font-size:17px;line-height:1.6;margin-top:16px;color:var(--墨)}
+.三枚 figcaption small{display:block;font-size:13px;color:var(--淡);margin-bottom:4px}
+
+
+.暗幕{background:var(--墨);color:var(--紙);border-radius:16px;margin:0 16px;padding:136px 0 152px;position:relative;overflow:hidden}
+.暗幕 .頭書{text-align:center;margin-bottom:72px}
+.暗幕 h2{font-size:44px;line-height:1.4;margin:12px 0 14px}
+.暗幕 .頭書 p{color:#a8a6a2;margin:0;font-size:17px}
+.舞台{position:relative;max-width:1120px;margin:0 auto;height:620px}
+.舞台 .片{position:absolute;border-radius:14px;overflow:hidden;opacity:.55}
+.舞台 .片 img{width:100%;height:100%;object-fit:cover;display:block}
+.片.a{left:0;top:40px;width:240px;height:300px}
+.片.b{left:60px;bottom:0;width:200px;height:200px}
+.片.c{right:0;top:0;width:250px;height:250px}
+.片.d{right:50px;bottom:20px;width:220px;height:300px}
+.会話{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:560px;background:#1b1916;border:1px solid #2c2a27;border-radius:16px;box-shadow:0 40px 90px -20px rgba(0,0,0,.7);z-index:2}
+.会話 .上{display:flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-bottom:1px solid #2c2a27;font-size:13px;color:#a8a6a2}
+.会話 .上 i{width:7px;height:7px;border-radius:50%;background:#3FA66B}
+.会話 .流{height:380px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+.吹{max-width:84%;padding:11px 16px;border-radius:16px;font-size:15px;line-height:1.7;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.吹.出{opacity:1;transform:none}
+.吹.人{align-self:flex-end;background:var(--紙);color:var(--墨);border-bottom-right-radius:4px}
+.吹.秘{align-self:flex-start;background:#26231f;border-bottom-left-radius:4px}
+.吹.秘 small{display:block;font-size:11px;color:#a8a6a2;margin-bottom:2px}
+.点々{display:inline-flex;gap:4px}.点々 i{width:6px;height:6px;border-radius:50%;background:#a8a6a2;animation:点 1s infinite}.点々 i:nth-child(2){animation-delay:.15s}.点々 i:nth-child(3){animation-delay:.3s}
+@keyframes 点{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.会話 .下{display:flex;align-items:center;margin:0 16px 16px;height:46px;padding:0 6px 0 16px;border:1px solid #2c2a27;border-radius:12px;color:#6f6c67;font-size:14px}
+.会話 .下 b{margin-left:auto;width:32px;height:32px;border-radius:8px;background:var(--紙);color:var(--墨);display:flex;align-items:center;justify-content:center}
+.暗幕 .注{text-align:center;color:#6f6c67;font-size:13px;margin-top:40px}
+
+
+.見本{background:var(--石);border-radius:16px;padding:72px 72px 0;overflow:hidden}
+.見本 img{display:block;width:100%;border-radius:12px 12px 0 0;box-shadow:0 -1px 0 var(--縁),0 20px 60px -20px rgba(18,16,14,.25)}
+.見本の注{text-align:center;margin-top:20px}
+.四つ{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:72px}
+.四つ b{display:block;font-size:24px;font-weight:500;line-height:1.4;margin-bottom:8px}
+.四つ span{font-size:15px;color:var(--副);line-height:1.7}
+
+
+.対{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:72px}
+.対+.対{margin-top:32px}
+.札{border:1px solid var(--細);border-radius:32px;padding:56px;display:flex;flex-direction:column;justify-content:space-between;min-height:560px}
+.札 h3{font-size:32px;line-height:1.35;margin:12px 0 0;letter-spacing:-.01em}
+.札 h3 em{font-style:normal;color:var(--淡);display:block}
+.札 ul{list-style:none;margin:0;padding:0}
+.札 li{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-top:1px solid var(--細);font-size:15px}
+.札 li b{font-weight:500;white-space:nowrap}.札 li span{color:var(--副);text-align:right}
+.絵{border-radius:32px;overflow:hidden;min-height:560px;position:relative}
+.絵 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+
+.人柄{display:grid;grid-template-columns:1fr 440px;gap:96px;align-items:center}
+.人柄 blockquote{margin:0;font-size:36px;line-height:1.55;letter-spacing:-.01em}
+.人柄 .名{margin-top:32px;font-size:15px;color:var(--副)}
+.人柄 p{font-size:16px;color:var(--副);max-width:620px;margin:32px 0 0}
+.顔.板{border:none}.顔 .印{color:#5b4334}.顔 .印 svg{height:84px}
+.特商法{max-width:760px;margin:0 auto;padding:0 24px 96px;font-size:14px;color:var(--副)}.特商法 h2{font-size:18px;font-weight:500;color:var(--墨);margin-bottom:20px}.特商法 dl{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--縁)}.特商法 dt,.特商法 dd{padding:12px 0;border-bottom:1px solid var(--縁);margin:0}.特商法 dt{color:var(--墨)}
+@media(max-width:700px){.特商法 dl{grid-template-columns:1fr}.特商法 dt{border-bottom:none;padding-bottom:0}}
+.顔{aspect-ratio:4/5;border-radius:16px;background:var(--石);border:1px dashed #cfcac3;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--淡);font-size:13px;line-height:1.8;padding:32px}
+
+
+.石板{background:var(--石);border-radius:32px;padding:72px;display:grid;grid-template-columns:1fr 600px;gap:64px}
+.石板 h2{font-size:40px;line-height:1.35;margin:0 0 16px}
+.石板 p{color:var(--副);margin:0}
+.行{display:grid;grid-template-columns:44px 140px 1fr;gap:16px;align-items:baseline;padding:20px 0;border-top:1px solid #dfddda}
+.行:first-child{border-top:none;padding-top:0}
+.行 i{font-style:normal;font-family:ui-monospace,Consolas,monospace;font-size:11px;border:1px solid #d8d3cc;border-radius:6px;padding:3px 0;text-align:center}
+.行 b{font-weight:500}.行 span{color:var(--副);font-size:15px}
+
+
+.料金{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:64px}
+.料{border:1px solid var(--縁);border-radius:16px;padding:48px;display:flex;flex-direction:column}
+.料.暗{background:var(--墨);color:var(--紙);border-color:var(--墨)}
+.料 h3{font-size:18px;margin:0}
+.料 .額{font-size:44px;font-weight:500;margin:20px 0 4px}
+.料 ul{list-style:none;padding:0;margin:24px 0 40px;font-size:15px}
+.料 li{padding:12px 0;border-top:1px solid var(--細)}
+.料.暗 li{border-color:#2c2a27}
+.料 .釦{margin-top:auto}
+.料.暗 .釦{background:var(--紙);color:var(--墨)}
+.空き{background:#FFF6D9;border:1px dashed #D9B44A;color:#6A5212;padding:2px 10px;border-radius:6px;font-size:15px;font-weight:400}
+.料.暗 .空き{background:#2A2414;color:#E9CF7E;border-color:#6A5A2A}
+.約束{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:96px}
+.約束 b{display:block;font-weight:500;margin-bottom:6px}
+.約束 div{font-size:15px;color:var(--副)}
+
+
+.締め{position:relative;margin:0 16px;border-radius:16px;overflow:hidden;padding:140px 24px;display:flex;justify-content:center}
+.締め>img{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(40px) saturate(.8)}
+.締め::before{content:"";position:absolute;inset:0;background:rgba(18,16,14,.45)}
+.誘い{position:relative;width:800px;max-width:100%;background:rgba(18,16,14,.75);backdrop-filter:blur(60px);border-radius:16px;padding:112px 24px;text-align:center;color:var(--紙)}
+.誘い h2{font-size:44px;line-height:1.45;margin:0 0 16px}
+.誘い p{color:#a8a6a2;margin:0 0 36px}
+footer .幅{display:flex;align-items:center;gap:32px;padding-top:56px;padding-bottom:56px;font-size:14px;color:var(--副)}
+footer .印{margin-right:auto}
+
+@media (max-width:1000px){
+  .幅{padding:0 24px}header{padding:16px 20px}header nav{display:none}
+  .幕開け .中身{left:24px;right:24px;bottom:40px}.幕開け h1{font-size:32px}.浮き{display:none}
+  .述べ,.暗幕 h2,.誘い h2{font-size:30px}.信用{flex-direction:column;gap:8px;padding:24px}
+  .三枚,.対,.人柄,.石板,.料金,.約束,.四つ{grid-template-columns:1fr}
+  .舞台{height:auto}.舞台 .片{display:none}.会話{position:relative;left:auto;top:auto;transform:none;width:auto;margin:0 16px}
+  .見本{padding:24px 24px 0}.札,.石板{padding:32px}.絵{min-height:360px}
+}
+</style>
+</head>
+<body>
+<header id="頭"><a class="印" href="#" aria-label="aicata"></a><nav><a href="#使い方">使い方</a><a href="#実例">実例</a><a href="#人">やっている人</a><a href="#料金">料金</a></nav><a class="釦" href="#相談">相談する</a></header>
+
+<div class="幕開け">
+  <img src="https://images.unsplash.com/photo-1773332585698-cba3c91b73e4?w=2400&q=80&auto=format&fit=crop" alt="窓のある小さな工房の机で、PC に向かって仕事をする人">
+  <div class="中身">
+    <h1>一人で回すお店に、<br>AI の秘書を。</h1>
+    <p>レシートを渡す。「今月どう？」と聞く。在庫を確かめてもらう。<br>毎日の事務を、話しかけるだけで片付く形に組んで、あなたの PC に置きます。</p>
+    <div class="並び"><a class="釦 白" href="#相談">相談する</a><a class="釦 硝子" href="#使い方">使い方を見る</a></div>
+  </div>
+  <div class="浮き">
+    <div class="上"><i></i>あなたの秘書 · Claude</div>
+    <div class="人">レシート入れといて</div>
+    <div class="秘">3枚読みました。生地 ¥2,200 は<b>仕入れ</b>、OPP袋 ¥440 と駐車料金 ¥800 は<b>経費</b>に入れました。</div>
+  </div>
+</div>
+<div class="信用"><span>Claude で動く</span><span>あなたの PC に置く</span><span>使い始めの1か月は伴走</span></div>
+
+<section><div class="幅">
+  <div class="小字">こんな方に</div>
+  <p class="述べ">作るのは好き。売れるのもうれしい。<br><em>でも、帳簿と在庫と記録が、いつも後回しになる。</em></p>
+  <div class="三枚">
+    <figure><img src="https://images.unsplash.com/photo-1517840545241-b491010a8af4?w=1400&q=80&auto=format&fit=crop" alt="ミシンで布を縫う手元"><figcaption><small>01</small>レシートが溜まってから、まとめて帳簿を付けている</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1780490288229-1b8ce92f3425?w=1000&q=80&auto=format&fit=crop" alt="粘土のマグカップに取っ手をつける手元"><figcaption><small>02</small>在庫やお客様のことが、頭の中とノートに散らばっている</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1771440047967-710d191cae97?w=1000&q=80&auto=format&fit=crop" alt="クラフトナイフで素材を切る手元"><figcaption><small>03</small>AI を使ってみたいけれど、何を頼めばいいか分からない</figcaption></figure>
+  </div>
+</div></section>
+
+<div class="暗幕" id="使い方">
+  <div class="頭書"><div class="小字" style="color:#8a8782">使い方</div><h2>画面を開かなくても、<br>話しかけるだけ。</h2><p>組んだ後は、秘書に頼むように話しかけます。</p></div>
+  <div class="舞台">
+    <div class="片 a"><img src="https://images.unsplash.com/photo-1641320197434-6ae0ca235048?w=600&q=70&auto=format&fit=crop" alt=""></div>
+    <div class="片 b"><img src="https://images.unsplash.com/photo-1763824371988-8c8eb3d13eff?w=500&q=70&auto=format&fit=crop" alt=""></div>
+    <div class="片 c"><img src="https://images.unsplash.com/photo-1771523350747-638a89667c8f?w=600&q=70&auto=format&fit=crop" alt=""></div>
+    <div class="片 d"><img src="https://images.unsplash.com/photo-1568288796918-03e7d93306bd?w=600&q=70&auto=format&fit=crop" alt=""></div>
+    <div class="会話" aria-label="秘書との会話の見本">
+      <div class="上"><i></i>あなたの秘書 · Claude</div>
+      <div class="流" id="流"></div>
+      <div class="下">秘書に頼む…<b>↑</b></div>
+    </div>
+  </div>
+  <div class="注">見本の会話です（数字は架空のお店のものです）。</div>
+</div>
+
+<section><div class="幅">
+  <div class="小字">できること</div>
+  <p class="述べ">道具を売るのではなく、<br><em>あなたの仕事に合わせて組みます。</em></p>
+  <div class="四つ">
+    <div><b>帳簿とレシート</b><span>写真を渡せば、日付・店・金額を読んで経費と仕入れに分けて入れる。</span></div>
+    <div><b>在庫と材料</b><span>作った数と売れた数から手元を数え、切れる前に知らせる。</span></div>
+    <div><b>お客様の記録</b><span>買った回数・合計・好みのメモが、次の制作のヒントになる。</span></div>
+    <div><b>組み方も渡す</b><span>項目を足すくらいの直しは、ご自身で Claude に頼めるように。</span></div>
+  </div>
+</div></section>
+
+<div class="幅" style="padding-bottom:0">
+  <div class="見本"><img src="帳簿の画面.png" alt="ハンドメイド店の帳簿の画面（見本のデータ）"></div>
+  <div class="見本の注 小字">秘書が付けた帳簿は、画面でも見られます（見本のハンドメイド店・架空のデータ）。</div>
+</div>
+
+<section id="実例"><div class="幅">
+  <div class="小字">実例</div>
+  <p class="述べ">まず、自分たちの仕事で<br><em>使い込んでいます。</em></p>
+  <div class="対">
+    <div class="札"><div><div class="小字">実例 1 · 物販の個人事業（自分）</div><h3>一人で回す事業の事務を、<em>ほぼ Claude に任せています。</em></h3></div>
+      <ul>
+        <li><b>毎朝のお金のまとめ</b><span>売上・入金・支払いの予定が、朝に届く</span></li>
+        <li><b>書類と記録</b><span>明細や書類を読んで、決まった場所に残す</span></li>
+        <li><b>発送の日の段取り</b><span>送る品・伝票・梱包の数を突き合わせる</span></li>
+        <li><b>発信の下書き</b><span>SNS の投稿の下書きと、流行りの拾い上げ</span></li>
+      </ul></div>
+    <div class="絵"><img src="https://images.unsplash.com/photo-1759541453742-086a8511482f?w=1400&q=80&auto=format&fit=crop" alt="窓の光の中で PC に向かう人"></div>
+  </div>
+  <div class="対">
+    <div class="絵"><img src="https://images.unsplash.com/photo-1596939097613-733faff08908?w=1400&q=80&auto=format&fit=crop" alt="ミシンで服を縫う人"></div>
+    <div class="札"><div><div class="小字">実例 2 · ハンドメイドのお店（妻）</div><h3>手作業だった帳簿と在庫を、<em>1つの画面にまとめました。</em></h3></div>
+      <ul>
+        <li><b>レシートは写真だけ</b><span>経費と材料の仕入れに分けて入る</span></li>
+        <li><b>作りどきが分かる</b><span>よく売れる作品の在庫が切れると知らせる</span></li>
+        <li><b>お客様の好み</b><span>次の制作のヒントになるメモが残る</span></li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0" id="人"><div class="幅">
+  <div class="人柄">
+    <div>
+      <div class="小字" style="margin-bottom:24px">やっている人</div>
+      <blockquote>AI に任せられることは、<br>思っていたよりずっと多い。</blockquote>
+      <p>一人で物販の事業をしています。毎朝のお金のまとめ、書類の記録、発送の日の段取り、発信の下書きまで、事務のほとんどを Claude に任せて回しています。妻もハンドメイドのお店の帳簿と在庫を、同じやり方で管理しています。自分たちで使い込んで効いた形を、同じように一人で回している方にも使ってもらいたくて、この仕事を始めました。</p>
+      <div class="名">aicata</div>
+    </div>
+    <div class="顔 板"><span class="印" aria-label="aicata"></span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="幅">
+  <div class="石板">
+    <div><div class="小字" style="margin-bottom:16px">流れ</div><h2>頼んでから、<br>使い始めるまで。</h2><p>Claude はあなた自身が契約します。あなたの PC で、あなたのデータのまま動きます。</p></div>
+    <div>
+      <div class="行"><i>01</i><b>相談</b><span>今の事務のやり方と、困っていることを聞きます。</span></div>
+      <div class="行"><i>02</i><b>提案</b><span>何を秘書に任せるかを決め、組み方を提案します。</span></div>
+      <div class="行"><i>03</i><b>Claude の契約</b><span>あなたの名前で契約します。手順は一緒に。</span></div>
+      <div class="行"><i>04</i><b>組んで納める</b><span>帳簿・在庫・お客様の仕組みを、あなたの PC に置きます。</span></div>
+      <div class="行"><i>05</i><b>1か月の伴走</b><span>使い始めの1か月は無料で伴走します。組み方もお伝えします。</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0" id="料金"><div class="幅">
+  <div class="小字">料金</div>
+  <p class="述べ">使い始めの1か月は、無料で伴走。<br><em>その先は、都度か月額かを選べます。</em></p>
+  <div class="料金">
+    <div class="料"><h3>提案と立ち上げ</h3><div class="額">¥10,000</div><div class="小字">最初の数名さまのモニター価格</div><ul><li>相談と提案</li><li>組み立てと納品</li><li>1か月の無料の伴走</li></ul><a class="釦" href="#相談">相談する</a><div class="小字" style="margin-top:14px;text-align:center">Claude の利用料は別（ご自身の契約）</div></div>
+    <div class="料 暗"><h3>その後のサポート</h3><div class="額" style="font-size:32px">都度ご相談</div><ul><li>独自の画面づくり</li><li>ほかの道具とのつなぎ込み</li><li>作り込みの相談</li></ul><a class="釦" href="#相談">相談する</a></div>
+  </div>
+  <div class="約束">
+    <div><b>帳簿は記録まで</b>経費になるか・申告の書き方は判断しません。この帳簿を持って税理士さんに相談してください。</div>
+    <div><b>データはあなたの PC に</b>帳簿もお客様の記録も、あなたの PC の中に置きます。Claude が読む時は Claude の運営元へ送られるので、学習に使わせない設定を一緒に済ませます。</div>
+    <div><b>維持はご自身で</b>伴走の期間の後の使い続けは、ご自身の仕事です。困った時は相談してください。</div>
+  </div>
+</div></section>
+
+<div class="締め" id="相談">
+  <img src="https://images.unsplash.com/photo-1773332585698-cba3c91b73e4?w=1200&q=60&auto=format&fit=crop" alt="">
+  <div class="誘い"><h2>まずは、今のやり方を<br>聞かせてください。</h2><p>合う形が無ければ、無理にはすすめません。</p><a class="釦 白" href="https://www.threads.com/@aicata.co" target="_blank" rel="noopener">Threads の DM で相談する</a></div>
+</div>
+<section class="特商法" id="特商法"><h2>特定商取引法に基づく表示</h2><dl>
+<dt>事業者名・所在地・電話番号</dt><dd>aicata（ご請求があれば、遅滞なく開示します。Threads の DM でお知らせください）</dd>
+<dt>販売価格</dt><dd>提案と立ち上げ ¥10,000（モニター価格・税込）／その後のサポートは都度お見積り</dd>
+<dt>価格以外に必要な費用</dt><dd>Claude の利用料（ご自身の契約）・振込手数料</dd>
+<dt>支払いの方法と時期</dt><dd>銀行振込・納品の後にご請求します</dd>
+<dt>提供の時期</dt><dd>ご相談のうえ決めた日に組み立てて納めます</dd>
+<dt>お申し込みの取りやめ</dt><dd>納品の前であれば、無料で取りやめできます。納品の後は、役務の性質上、返金はお受けしていません</dd>
+</dl></section>
+<footer><div class="幅"><span class="印" aria-label="aicata"></span><a href="#特商法">特定商取引法に基づく表示</a><span>写真：Unsplash</span></div></footer>
+
+<script>
+const 山吹='#e2a63c', 朱='#d0603f', ns='http://www.w3.org/2000/svg';
+function ロゴ(場){
+  const size=120, 基=130, v=document.createElementNS(ns,'svg');v.setAttribute('viewBox','0 0 520 160');場.appendChild(v);
+  const t=document.createElementNS(ns,'text');Object.entries({x:4,y:基,'font-family':'Outfit','font-weight':500,'font-size':size,'letter-spacing':-3,fill:'currentColor'}).forEach(([k,x])=>t.setAttribute(k,x));
+  t.textContent='aıcata';v.appendChild(t);
+  const c=document.createElement('canvas').getContext('2d');c.font=`500 ${size}px Outfit`;const m=c.measureText('ı'),幅=m.actualBoundingBoxLeft+m.actualBoundingBoxRight;
+  const e=t.getExtentOfChar(1),中=e.x+e.width/2,r=幅*0.5,間=幅*0.38,cy=基-m.actualBoundingBoxAscent-幅*0.55-r;
+  [[中-r-間/2,山吹],[中+r+間/2,朱]].forEach(([cx,f])=>{const o=document.createElementNS(ns,'circle');o.setAttribute('cx',cx);o.setAttribute('cy',cy);o.setAttribute('r',r);o.setAttribute('fill',f);v.appendChild(o);});
+  const b=v.getBBox();v.setAttribute('viewBox',`${b.x} ${b.y} ${b.width} ${b.height}`);
+  return {幅,上:m.actualBoundingBoxAscent};}
+document.fonts.load('500 120px "Outfit"','aıcata').then(()=>{let 寸;document.querySelectorAll('.印').forEach(場=>寸=ロゴ(場));
+  const k=165/120, w=寸.幅*k, h=寸.上*k, r=w*0.5, 間=w*0.38, 全=h+w*0.55+2*r, 下=100+全/2, cy=下-h-w*0.55-r;
+  const svg=`<svg xmlns="${ns}" viewBox="0 0 200 200"><rect width="200" height="200" rx="46" fill="#5b4334"/><rect x="${100-w/2}" y="${下-h}" width="${w}" height="${h}" fill="#fdfaf4"/><circle cx="${100-r-間/2}" cy="${cy}" r="${r}" fill="${山吹}"/><circle cx="${100+r+間/2}" cy="${cy}" r="${r}" fill="${朱}"/></svg>`;
+  document.getElementById('札印').href='data:image/svg+xml,'+encodeURIComponent(svg);
+  document.body.classList.add('済');});
+const 頭=document.getElementById('頭'),幕=document.querySelector('.幕開け');
+const 見る=()=>頭.classList.toggle('紙の上',幕.getBoundingClientRect().bottom<70);addEventListener('scroll',見る,{passive:true});見る();
+const 台本=[['人','レシート入れといて'],['秘','3枚読みました。生地 ¥2,200（ミモザ柄 2m）は仕入れ、OPP袋 ¥440 と駐車料金 ¥800 は経費に入れて、写真も一緒にしまいました。'],['人','今月どう？'],['秘','12月は8日までで ¥12,400 です。先月の同じ日の倍。ブルマの在庫が切れているので、そろそろ作りどきです。'],['人','ブルマ、材料は足りる？'],['秘','ゴムは2本分、生地は3枚分あります。ゴムだけ先に買い足すと、5枚作れます。']];
+const 流=document.getElementById('流');let 動いている=false;
+const 待つ=ms=>new Promise(r=>setTimeout(r,ms));
+async function 回す(){if(動いている)return;動いている=true;
+  while(true){流.innerHTML='';
+    for(const [誰,文] of 台本){
+      if(誰==='秘'){const d=document.createElement('div');d.className='吹 秘 出';d.innerHTML='<span class="点々"><i></i><i></i><i></i></span>';流.append(d);await 待つ(1100);d.innerHTML='<small>秘書</small>'+文;}
+      else{const d=document.createElement('div');d.className='吹 人';d.textContent=文;流.append(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('出')));}
+      while(流.scrollHeight>流.clientHeight&&流.children.length>2)流.firstElementChild.remove();
+      await 待つ(誰==='秘'?2600:900);}
+    await 待つ(3000);}}
+new IntersectionObserver(e=>{if(e[0].isIntersecting)回す();},{threshold:.3}).observe(document.querySelector('.会話'));
+</script>
+</body>
+</html>
