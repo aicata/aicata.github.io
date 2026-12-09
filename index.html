@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>aicata ｜ AI 秘書の提案と立ち上げ</title>
-<link rel="icon" id="札印" href="data:,">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="aicata ｜ AI 秘書の提案と立ち上げ">
+<meta property="og:url" content="https://aicata.github.io/">
+<meta property="og:image" content="https://aicata.github.io/icon-512.png">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -310,7 +316,7 @@ function ロゴ(場){
 document.fonts.load('500 120px "Outfit"','aıcata').then(()=>{let 寸;document.querySelectorAll('.印').forEach(場=>寸=ロゴ(場));
   const k=165/120, w=寸.幅*k, h=寸.上*k, r=w*0.5, 間=w*0.38, 全=h+w*0.55+2*r, 下=100+全/2, cy=下-h-w*0.55-r;
   const svg=`<svg xmlns="${ns}" viewBox="0 0 200 200"><rect width="200" height="200" rx="46" fill="#5b4334"/><rect x="${100-w/2}" y="${下-h}" width="${w}" height="${h}" fill="#fdfaf4"/><circle cx="${100-r-間/2}" cy="${cy}" r="${r}" fill="${山吹}"/><circle cx="${100+r+間/2}" cy="${cy}" r="${r}" fill="${朱}"/></svg>`;
-  document.getElementById('札印').href='data:image/svg+xml,'+encodeURIComponent(svg);
+  if(0)document.getElementById('札印').href='data:image/svg+xml,'+encodeURIComponent(svg);
   document.body.classList.add('済');});
 const 頭=document.getElementById('頭'),幕=document.querySelector('.幕開け');
 const 見る=()=>頭.classList.toggle('紙の上',幕.getBoundingClientRect().bottom<70);addEventListener('scroll',見る,{passive:true});見る();
